@@ -1,0 +1,253 @@
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+import Image from "next/image"
+import { Droplets, Sun, Heart, Shield } from "lucide-react"
+
+const features = [
+  {
+    icon: Droplets,
+    title: "Grass-Fed A2 Cows",
+    description: "From free-range Gir & Sahiwal cows"
+  },
+  {
+    icon: Sun,
+    title: "Bilona Method",
+    description: "Traditional slow-churned process"
+  },
+  {
+    icon: Heart,
+    title: "Ayurvedic Purity",
+    description: "Crafted with ancient wisdom"
+  },
+  {
+    icon: Shield,
+    title: "ANSI Certified",
+    description: "Tested for quality & safety"
+  }
+]
+
+export function FeatureSection() {
+  const [isVisible, setIsVisible] = useState(false)
+  const [isVideoVisible, setIsVideoVisible] = useState(false)
+  const [headerVisible, setHeaderVisible] = useState(false)
+  const bentoRef = useRef<HTMLDivElement>(null)
+  const videoSectionRef = useRef<HTMLDivElement>(null)
+  const headerRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    const videoObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVideoVisible(true)
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    const headerObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHeaderVisible(true)
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    if (bentoRef.current) {
+      observer.observe(bentoRef.current)
+    }
+
+    if (videoSectionRef.current) {
+      videoObserver.observe(videoSectionRef.current)
+    }
+
+    if (headerRef.current) {
+      headerObserver.observe(headerRef.current)
+    }
+
+    return () => {
+      if (bentoRef.current) {
+        observer.unobserve(bentoRef.current)
+      }
+      if (videoSectionRef.current) {
+        videoObserver.unobserve(videoSectionRef.current)
+      }
+      if (headerRef.current) {
+        headerObserver.unobserve(headerRef.current)
+      }
+    }
+  }, [])
+
+  return (
+    <section className="py-24 bg-background">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        {/* Bento Grid */}
+        <div 
+          ref={bentoRef}
+          className="grid md:grid-cols-4 mb-20 md:grid-rows-[300px_300px] gap-6"
+        >
+          {/* Left Large Block - Cow Farm Image */}
+          <div 
+            className={`relative rounded-3xl overflow-hidden h-[500px] md:h-auto md:col-span-2 md:row-span-2 transition-all duration-700 ease-out ${
+              isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+            }`}
+            style={{ transitionDelay: '0ms' }}
+          >
+            <Image
+              src="/images/cow-farm.jpg"
+              alt="Grass-fed Gir cows on organic farmland"
+              fill
+              className="object-cover"
+            />
+            {/* Overlay Card */}
+            <div className="absolute bottom-8 left-8 right-8 bg-[#FBF7F0] p-6 shadow-lg rounded-xl">
+              <div className="flex items-start gap-3">
+                <div>
+                  <h3 className="text-xl text-foreground mb-2 font-medium">
+                    From Farm to <span className="text-primary">Your Table</span>
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Our ghee is made from the milk of grass-fed A2 desi cows, raised with love on organic Indian farmlands.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Top Right - ANSI Certified */}
+          <div 
+            className={`rounded-3xl p-6 md:p-8 flex flex-col justify-center md:col-span-2 relative overflow-hidden transition-all duration-700 ease-out ${
+              isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+            }`}
+            style={{ transitionDelay: '100ms' }}
+          >
+            <Image
+              src="/images/ayurvedic-ingredients.jpg"
+              alt="Ayurvedic ingredients"
+              fill
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-[#3B2F1E]/60" />
+            
+            <div className="relative z-10">
+              <h3 className="text-3xl md:text-4xl text-[#FBF7F0] mb-2 font-serif">
+                Ancient Wisdom
+              </h3>
+              <h3 className="text-2xl md:text-3xl text-[#E8D5B7] mb-4 font-serif">
+                Modern Purity
+              </h3>
+              
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-2 text-[#E8D5B7] text-sm">
+                  <Droplets className="w-4 h-4 flex-shrink-0" />
+                  <span>100% Grass-Fed A2 Milk</span>
+                </div>
+                <div className="flex items-center gap-2 text-[#E8D5B7] text-sm">
+                  <Sun className="w-4 h-4 flex-shrink-0" />
+                  <span>Traditional Bilona Churned</span>
+                </div>
+                <div className="flex items-center gap-2 text-[#E8D5B7] text-sm">
+                  <Shield className="w-4 h-4 flex-shrink-0" />
+                  <span>ANSI Certified Quality</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Right - Cooking */}
+          <div 
+            className={`rounded-3xl p-6 md:p-8 flex flex-col justify-center relative overflow-hidden md:col-span-2 transition-all duration-700 ease-out ${
+              isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+            }`}
+            style={{ transitionDelay: '200ms' }}
+          >
+            <Image
+              src="/images/ghee-cooking.jpg"
+              alt="Cooking with ghee"
+              fill
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#3B2F1E]/50 to-transparent" />
+            
+            <div className="relative z-10 flex flex-col justify-center h-full text-left items-start">
+              <div className="inline-flex items-center justify-center w-10 h-10 mb-3">
+                <Sun className="w-8 h-8 text-[#FFD700]" />
+              </div>
+              <h3 className="font-sans text-base mb-1 text-[#FBF7F0]">
+                Mindful
+              </h3>
+              <h3 className="text-2xl md:text-3xl mb-2 text-[#FBF7F0] font-serif">
+                Nourishment
+              </h3>
+            </div>
+          </div>
+        </div>
+
+        <div 
+          ref={videoSectionRef}
+          className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center my-0 py-20"
+        >
+          {/* Image */}
+          <div 
+            className={`relative aspect-[4/5] rounded-3xl overflow-hidden suanaya-shadow transition-all duration-700 ease-out ${
+              isVideoVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+            }`}
+          >
+            <Image
+              src="/images/products/ghee-classic.jpg"
+              alt="Suanaya Classic Desi Ghee"
+              fill
+              className="object-cover"
+            />
+          </div>
+
+          {/* Content */}
+          <div
+            ref={headerRef}
+            className={`transition-all duration-700 ease-out ${
+              isVideoVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+            style={{ transitionDelay: '100ms' }}
+          >
+            <span className={`text-sm tracking-[0.3em] uppercase text-primary mb-4 block ${headerVisible ? 'animate-blur-in opacity-0' : 'opacity-0'}`} style={headerVisible ? { animationDelay: '0.2s', animationFillMode: 'forwards' } : {}}>
+              Why Suanaya
+            </span>
+            <h2 className={`font-serif text-4xl leading-tight text-foreground mb-6 text-balance md:text-7xl ${headerVisible ? 'animate-blur-in opacity-0' : 'opacity-0'}`} style={headerVisible ? { animationDelay: '0.4s', animationFillMode: 'forwards' } : {}}>
+              Purity you can taste.
+            </h2>
+            <p className={`text-lg text-muted-foreground leading-relaxed mb-10 max-w-md ${headerVisible ? 'animate-blur-in opacity-0' : 'opacity-0'}`} style={headerVisible ? { animationDelay: '0.6s', animationFillMode: 'forwards' } : {}}>
+              We believe ghee should be crafted with intention, not in factories. 
+              Every jar is slow-churned using the traditional Bilona method, preserving the nutrients and rich golden flavor that industrial processes destroy.
+            </p>
+
+            {/* Feature Cards */}
+            <div className="grid sm:grid-cols-2 gap-4">
+              {features.map((feature) => (
+                <div
+                  key={feature.title}
+                  className="group p-5 suanaya-transition hover:scale-[1.02] rounded-md bg-card"
+                >
+                  <div className="inline-flex items-center justify-center w-10 h-10 rounded-full mb-3 group-hover:bg-primary/20 suanaya-transition bg-secondary/50">
+                    <feature.icon className="w-5 h-5 text-primary" />
+                  </div>
+                  <h3 className="font-medium text-foreground mb-1">{feature.title}</h3>
+                  <p className="text-sm text-muted-foreground">{feature.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

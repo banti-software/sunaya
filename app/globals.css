@@ -1,0 +1,195 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Suanaya — Ayurvedic Ghee Brand Theme */
+:root {
+  /* Brand Colors: Golden, Warm Cream, Rich Amber, Deep Brown, Soft Gold */
+  --background: #FBF7F0; /* Warm Cream */
+  --foreground: #3B2F1E; /* Deep Brown */
+  --card: #F5EDE0; /* Light Sand */
+  --card-foreground: #3B2F1E;
+  --popover: #FBF7F0;
+  --popover-foreground: #3B2F1E;
+  --primary: #B8860B; /* Dark Goldenrod */
+  --primary-foreground: #FBF7F0;
+  --secondary: #E8D5B7; /* Soft Gold */
+  --secondary-foreground: #3B2F1E;
+  --muted: #F0E6D4; /* Muted Sand */
+  --muted-foreground: #7A6B5A;
+  --accent: #C9A96E; /* Rich Gold */
+  --accent-foreground: #3B2F1E;
+  --destructive: #A65D57;
+  --destructive-foreground: #FBF7F0;
+  --border: #E0D2BC;
+  --input: #F0E6D4;
+  --ring: #B8860B;
+  --chart-1: #B8860B;
+  --chart-2: #C9A96E;
+  --chart-3: #E8D5B7;
+  --chart-4: #8B6914;
+  --chart-5: #7A6B5A;
+  --radius: 1rem;
+  --sidebar: #F0E6D4;
+  --sidebar-foreground: #3B2F1E;
+  --sidebar-primary: #B8860B;
+  --sidebar-primary-foreground: #FBF7F0;
+  --sidebar-accent: #E8D5B7;
+  --sidebar-accent-foreground: #3B2F1E;
+  --sidebar-border: #E0D2BC;
+  --sidebar-ring: #B8860B;
+}
+
+.dark {
+  --background: #2A2118;
+  --foreground: #F5EDE0;
+  --card: #3B3029;
+  --card-foreground: #F5EDE0;
+  --popover: #2A2118;
+  --popover-foreground: #F5EDE0;
+  --primary: #C9A96E;
+  --primary-foreground: #2A2118;
+  --secondary: #4A3D30;
+  --secondary-foreground: #F5EDE0;
+  --muted: #3B3029;
+  --muted-foreground: #C9A96E;
+  --accent: #4A3D30;
+  --accent-foreground: #F5EDE0;
+  --destructive: #A65D57;
+  --destructive-foreground: #F5EDE0;
+  --border: #4A3D30;
+  --input: #3B3029;
+  --ring: #C9A96E;
+  --chart-1: #C9A96E;
+  --chart-2: #B8860B;
+  --chart-3: #7A6B5A;
+  --chart-4: #8B6914;
+  --chart-5: #E8D5B7;
+  --sidebar: #3B3029;
+  --sidebar-foreground: #F5EDE0;
+  --sidebar-primary: #C9A96E;
+  --sidebar-primary-foreground: #2A2118;
+  --sidebar-accent: #4A3D30;
+  --sidebar-accent-foreground: #F5EDE0;
+  --sidebar-border: #4A3D30;
+  --sidebar-ring: #C9A96E;
+}
+
+@theme inline {
+  --font-sans: 'DM Sans', 'DM Sans Fallback', sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+  --radius-2xl: calc(var(--radius) + 16px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom soft shadow utility */
+.suanaya-shadow {
+  box-shadow: rgba(184, 134, 11, 0.04) 0px 0px 0px 1px, rgba(59, 47, 30, 0.04) 0px 1px 1px -0.5px, rgba(59, 47, 30, 0.04) 0px 3px 3px -1.5px, rgba(59, 47, 30, 0.04) 0px 6px 6px -3px, rgba(184, 134, 11, 0.04) 0px 12px 12px -6px, rgba(184, 134, 11, 0.04) 0px 24px 24px -12px;
+}
+
+/* Smooth transitions */
+.suanaya-transition {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Blur in animation */
+@keyframes blur-in {
+  0% {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.animate-blur-in {
+  animation: blur-in 0.8s ease-out;
+}
+
+/* Scale fade in animation */
+@keyframes scale-fade-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-fade-in {
+  animation: scale-fade-in 0.6s ease-out;
+}
+
+/* Golden shimmer effect */
+@keyframes golden-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.golden-shimmer {
+  background: linear-gradient(90deg, #B8860B 0%, #DAA520 25%, #FFD700 50%, #DAA520 75%, #B8860B 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: golden-shimmer 4s linear infinite;
+}
